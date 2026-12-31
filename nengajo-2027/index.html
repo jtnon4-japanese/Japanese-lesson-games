@@ -46,8 +46,9 @@ g{transform-box:fill-box}
 #paper{width:82%;max-height:100%;overflow:auto;background:#fffdf5;color:#3a1a1a;border:5px double #d2232a;padding:4cqw 5cqw 5cqw;text-align:center;animation:unroll .7s ease-out}
 #paper p{margin:0}
 #paper .k{font:400 24cqw/1.1 "Potta One",sans-serif;color:#d2232a;margin:1cqw 0;animation:pop .6s .4s backwards}
-dl{margin:2cqw 0 3cqw;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 3cqw;font-size:max(13px,3.7cqw);line-height:2.05}
+dl{margin:2cqw 0 3cqw;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 3cqw;font-size:max(13px,3.7cqw);line-height:2.05}
 dt{font-weight:900;color:#d2232a}dd{margin:0}
+dd .en{display:block;font-size:13px;line-height:1.25;padding-bottom:5px;color:#7a5a50}
 #paper button{border:0;border-radius:99px;background:#d2232a;color:#fff;font-weight:700;padding:0 1.4em}
 @keyframes spin{to{transform:rotate(1turn)}}
 @keyframes drift{to{transform:translateX(34px)}}
@@ -108,24 +109,25 @@ dt{font-weight:900;color:#d2232a}dd{margin:0}
 <p id="to"><span id="nm"></span> <small><span id="hn"></span>へ</small></p>
 <h1><span>あけまして</span><span>おめでとう</span><span>ございます</span></h1>
 <button id="draw" type="button">おみくじを引く</button>
-<p id="msg"><span data-type="k"><ruby>今年<rt>ことし</rt></ruby>も いっしょに<br><ruby>楽<rt>たの</rt></ruby>しく <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>しましょう！</span><span data-type="o" hidden>いっしょに <ruby>勉強<rt>べんきょう</rt></ruby>できて うれしかったです<br>すてきな <ruby>一年<rt>いちねん</rt></ruby>に なりますように！</span><b>ののかより</b></p>
+<p id="msg"><span data-type="k"><ruby>今年<rt>ことし</rt></ruby>も いっしょに<br><ruby>楽<rt>たの</rt></ruby>しく <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>しましょう！</span><span data-type="o" hidden><ruby>日本語<rt>にほんご</rt></ruby>で <ruby>話<rt>はな</rt></ruby>せて <ruby>楽<rt>たの</rt></ruby>しかったです<br>すてきな <ruby>一年<rt>いちねん</rt></ruby>に なりますように！</span><span data-type="p" hidden>2026<ruby>年<rt>ねん</rt></ruby>も お<ruby>世話<rt>せわ</rt></ruby>に なりました<br>すてきな <ruby>一年<rt>いちねん</rt></ruby>に なりますように！</span><span data-type="q" hidden>また お<ruby>話<rt>はなし</rt></ruby>できたら うれしいです<br>すてきな <ruby>一年<rt>いちねん</rt></ruby>に なりますように！</span><b>ののかより</b></p>
 <div id="slip" role="dialog" aria-modal="true" aria-label="おみくじの結果" hidden><div id="paper">
 <p><b id="nm2"></b> <span id="hn2"></span>の 2027<ruby>年<rt>ねん</rt></ruby></p>
-<p class="k">大吉</p><p><b>だいきち</b>（Best luck!）</p>
-<dl><dt><ruby>日本語<rt>にほんご</rt></ruby></dt><dd>ぐんぐん <ruby>上手<rt>じょうず</rt></ruby>に なります</dd><dt><ruby>健康<rt>けんこう</rt></ruby></dt><dd><ruby>毎日<rt>まいにち</rt></ruby> <ruby>元気<rt>げんき</rt></ruby>に すごせます</dd><dt><ruby>願<rt>ねが</rt></ruby>い</dt><dd>きっと かないます</dd><dt><ruby>出会<rt>であ</rt></ruby>い</dt><dd>すてきな <ruby>人<rt>ひと</rt></ruby>に <ruby>会<rt>あ</rt></ruby>えます</dd></dl>
+<p class="k">大吉</p><p><b>だいきち</b><span class="en" lang="en" hidden>（Best luck!）</span></p>
+<dl><dt><ruby>日本語<rt>にほんご</rt></ruby></dt><dd>ぐんぐん <ruby>上手<rt>じょうず</rt></ruby>に なります<small class="en" lang="en" hidden>Your Japanese will grow</small></dd><dt><ruby>健康<rt>けんこう</rt></ruby></dt><dd><ruby>毎日<rt>まいにち</rt></ruby> <ruby>元気<rt>げんき</rt></ruby>に すごせます<small class="en" lang="en" hidden>Healthy every day</small></dd><dt><ruby>願<rt>ねが</rt></ruby>い</dt><dd>きっと かないます<small class="en" lang="en" hidden>Wishes will come true</small></dd><dt><ruby>出会<rt>であ</rt></ruby>い</dt><dd>すてきな <ruby>人<rt>ひと</rt></ruby>に <ruby>会<rt>あ</rt></ruby>えます<small class="en" lang="en" hidden>You'll meet great people</small></dd></dl>
 <button id="close" type="button">カードに もどる</button></div></div>
 </section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),R=document.documentElement;
-// リンクの # の後ろ = "n" + base64url("k|さん|名前") + "n"（links.html が作る。k=継続中 / o=お休み中）
+// リンクの # の後ろ = "n" + base64url("k|さん|1|名前") + "n"（links.html が作る。k=継続中 / o,p,q=お休み中 / 1=英訳あり 0=なし）
 const read=()=>{try{const b=atob(location.hash.slice(2,-1).replace(/-/g,'+').replace(/_/g,'/'));
- const [t,h,...n]=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(b,c=>c.charCodeAt(0))).split('|');
- if(n.join('|'))return{t:t==='o'?'o':'k',h:h==='ちゃん'?h:'さん',n:n.join('|').slice(0,40)}}catch{}
- return{t:'k',h:'さん',n:'みな'}};
+ const [t,h,e,...n]=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(b,c=>c.charCodeAt(0))).split('|');
+ if(n.join('|'))return{t:'opq'.includes(t)&&t?t:'k',e:e==='1',h:h==='ちゃん'?h:'さん',n:n.join('|').slice(0,40)}}catch{}
+ return{t:'k',e:false,h:'さん',n:'みな'}};
 const show=()=>{const d=read();$('nm').textContent=$('nm2').textContent=d.n;$('hn').textContent=$('hn2').textContent=d.h;
  $('to').style.fontSize=d.n.length>12?'5.4cqw':'';
- document.querySelectorAll('[data-type]').forEach(e=>e.hidden=e.dataset.type!==d.t)};
+ document.querySelectorAll('[data-type]').forEach(e=>e.hidden=e.dataset.type!==d.t);
+ document.querySelectorAll('.en').forEach(e=>e.hidden=!d.e)};
 $('rays').innerHTML=Array.from({length:14},(_,i)=>`<path d="M108 222l-26-420h52z" transform="rotate(${i*360/14} 108 222)"/>`).join('');
 for(let i=0;i<12;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${i*9+6}%;animation-duration:${8+i%5*1.7}s;animation-delay:${-i*1.9}s`;$('card').insertBefore(p,$('to'))}
 const jump=()=>{const s=$('sheep');s.classList.remove('jump');s.getBoundingClientRect();s.classList.add('jump')};
